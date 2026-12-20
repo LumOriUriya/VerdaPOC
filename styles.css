@@ -286,7 +286,7 @@ html[data-motion="off"] .cart, html[data-motion="off"] .cart::backdrop { animati
 }
 /* portrait: text on top of the photo, the products below it; same in both directions, the image never mirrors */
 @media (max-aspect-ratio: 1/1) {
-  .hero-img img, html[dir="rtl"] .hero-img img, .hero-live video.live, html[dir="rtl"] .hero-live video.live { object-position: 50% 100%; }
+  .hero-img img, html[dir="rtl"] .hero-img img, .hero-live video.live, html[dir="rtl"] .hero-live video.live { object-position: 88% 100%; }  /* the dropper bottle fully in view */
   html[dir="rtl"] .hero-img { width: 100%; -webkit-mask-image: none; mask-image: none; }
   .hero-card::after, html[dir="rtl"] .hero-card::after { background: linear-gradient(to bottom, rgba(198, 184, 162, .94) 0, rgba(198, 184, 162, .88) 42%, rgba(198, 184, 162, .55) 56%, rgba(198, 184, 162, 0) 70%); }
   .hero-txt, html[dir="rtl"] .hero-txt { top: 104px; transform: none; inset-inline: 24px; width: auto; max-width: 560px; }
@@ -326,3 +326,7 @@ html[data-motion="off"] .cart, html[data-motion="off"] .cart::backdrop { animati
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion="on"]) * { transition: none !important; animation: none !important; }
 }
+
+/* motion off / reduced motion: the hero shows its poster with a play button that turns the hero film on */
+.heroplay { display: none; }
+html[data-motion="off"] .heroplay { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid currentColor; border-radius: 999px; background: rgba(245, 240, 232, .72); color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
