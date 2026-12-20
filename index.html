@@ -70,6 +70,8 @@
             <source media="(max-aspect-ratio: 1/1)" srcset="img/hero-m970.webp 970w, img/hero-m1940.webp 1940w" sizes="max(100vw, 89.8vh)" />
             <img src="img/hero-1920.webp" srcset="img/hero-1920.webp 1920w, img/hero-3840.webp 3840w" sizes="max(100vw, 177.78vh)" data-ta="alt:heroAlt" alt="" fetchpriority="high" decoding="async" width="3840" height="2160" />
           </picture>
+          <!-- living video: real leaf shadows (free Pexels footage, CREDITS.md) moving over the same photo; the photo stays as poster/fallback -->
+          <div class="hero-img hero-live" aria-hidden="true"><video class="live" data-live="hero" muted playsinline loop preload="auto" tabindex="-1"></video></div>
           <div class="hero-txt">
             <h1 class="hero-h" id="h1"><span data-t="h1a"></span> <em class="acc" data-t="h1b"></em> <span data-t="h1c"></span></h1>
             <p class="hero-p" data-t="heroP"></p>
@@ -90,6 +92,7 @@
           </div>
           <figure class="shop-banner">
             <img src="img/rail-1920.webp" srcset="img/rail-1920.webp 1920w, img/rail-3840.webp 3840w" sizes="(max-width: 1360px) 100vw, 1360px" data-ta="alt:railAlt" alt="" width="3840" height="2160" loading="lazy" decoding="async" />
+            <video class="live" data-live="banner" muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
           </figure>
           <ul class="rail" id="rail" data-ta="aria-label:shopH" aria-label="Bestsellers"></ul>
         </div>
@@ -106,6 +109,7 @@
         </div>
         <figure class="brand-img">
           <img src="img/drop-1920.webp" srcset="img/drop-1920.webp 1920w, img/drop-3840.webp 3840w" sizes="(max-width: 900px) 100vw, 46vw" data-ta="alt:dropAlt" alt="" width="3840" height="2160" loading="lazy" decoding="async" />
+          <video class="live" data-live="leaf" muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
         </figure>
       </div>
     </section>
@@ -228,5 +232,6 @@
   <script src="data.js?v=20261218d"></script>
   <script src="i18n.js?v=20261218d"></script>
   <script src="app.js?v=20261218d"></script>
+  <script src="live.js?v=20261220"></script>
 </body>
 </html>

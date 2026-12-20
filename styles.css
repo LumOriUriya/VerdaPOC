@@ -97,6 +97,15 @@ html[dir="rtl"] .hero-txt { width: min(27vw, 440px); inset-inline-start: max(40p
 html.sda[data-motion="on"] .hero-card { animation: heroShrink linear both; animation-timeline: --shopIn; animation-range: entry 0% entry 100%; }
 html:not(.sda)[data-motion="on"] .hero-card { transform: translateY(calc(var(--p, 0) * -3vh)) scale(calc(1 - var(--p, 0) * .08)); border-radius: calc(var(--p, 0) * 28px); }
 
+/* ---------- living video (live.js): fades in over the still once it plays; the still is the poster and the fallback ---------- */
+video.live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s var(--ease, ease); pointer-events: none; }
+video.live.on { opacity: 1; }
+html[data-motion="off"] video.live { display: none; }
+.hero-live video.live { object-position: 70% 50%; }
+html[dir="rtl"] .hero-live video.live { object-position: 100% 50%; }
+.shop-banner, .brand-img { position: relative; }
+.shop-banner video.live { object-position: 62% 62%; }
+
 /* ---------- bestsellers ---------- */
 .shop { position: relative; z-index: 1; background: var(--cream); view-timeline: --shopIn block; border-radius: 28px 28px 0 0; padding: 120px 0 140px; box-shadow: 0 -24px 60px -30px rgba(62, 42, 58, .25); }
 .shop-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; margin-bottom: 36px; }
@@ -277,7 +286,7 @@ html[data-motion="off"] .cart, html[data-motion="off"] .cart::backdrop { animati
 }
 /* portrait: text on top of the photo, the products below it; same in both directions, the image never mirrors */
 @media (max-aspect-ratio: 1/1) {
-  .hero-img img, html[dir="rtl"] .hero-img img { object-position: 50% 100%; }
+  .hero-img img, html[dir="rtl"] .hero-img img, .hero-live video.live, html[dir="rtl"] .hero-live video.live { object-position: 50% 100%; }
   html[dir="rtl"] .hero-img { width: 100%; -webkit-mask-image: none; mask-image: none; }
   .hero-card::after, html[dir="rtl"] .hero-card::after { background: linear-gradient(to bottom, rgba(198, 184, 162, .94) 0, rgba(198, 184, 162, .88) 42%, rgba(198, 184, 162, .55) 56%, rgba(198, 184, 162, 0) 70%); }
   .hero-txt, html[dir="rtl"] .hero-txt { top: 104px; transform: none; inset-inline: 24px; width: auto; max-width: 560px; }
@@ -295,6 +304,7 @@ html[data-motion="off"] .cart, html[data-motion="off"] .cart::backdrop { animati
   .shop { padding: 80px 0 96px; border-radius: 24px 24px 0 0; }
   .shop-banner { aspect-ratio: 4 / 3; border-radius: 18px; }
   .shop-banner img { object-position: 66% 60%; }
+  .shop-banner video.live { object-position: 50% 50%; }
   /* the rail scrolls sideways on phones */
   .rail { display: flex; overflow-x: auto; contain: paint; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -16px; padding: 4px 16px 18px; scroll-padding-inline: 16px; scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
