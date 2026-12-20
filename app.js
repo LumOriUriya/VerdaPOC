@@ -234,7 +234,7 @@
     } finally { btn.disabled = false; btn.textContent = t("fSend"); }
   });
 
-  // ---------- brand paragraph: fills word by word on scroll (ink 20% → 100%) ----------
+  // ---------- brand paragraph: fills word by word on scroll (ink 66% → 100%: unfilled words stay at 4.9:1 on paper) ----------
   const fill = $("fill");
   fill.innerHTML = t("brandP").split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(" ");
   const words = [...fill.querySelectorAll(".w")];
@@ -248,7 +248,7 @@
     const start = vh * 0.85, end = vh * 0.45;
     const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
     const n = words.length, x = p * (n + 1.5);
-    words.forEach((w, i) => { const a = Math.min(1, Math.max(0, x - i)); w.style.setProperty("--a", (0.2 + 0.8 * a).toFixed(3)); });
+    words.forEach((w, i) => { const a = Math.min(1, Math.max(0, x - i)); w.style.setProperty("--a", (0.66 + 0.34 * a).toFixed(3)); });
   }
   const fillReq = () => { if (!fillRaf) fillRaf = requestAnimationFrame(fillTick); };
   addEventListener("scroll", fillReq, { passive: true }); addEventListener("resize", fillReq); document.addEventListener("motionchange", fillReq); fillTick();
