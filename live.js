@@ -1,5 +1,5 @@
-// VERDA living video, plain-video version (2026-12-22). Free licensed Pexels footage (CREDITS.md) and the paid AI video hero film,
-// each an ordinary muted looping <video> with <source media> files for phone and desktop (tools/plainvideo.py).
+// VERDA living video, plain-video version (2026-12-22). Free licensed Pexels footage (CREDITS.md) and the hero film,
+// each an ordinary muted looping <video> with <source media> files for phone and desktop.
 // - The hero autoplays (its poster is the hero photo underneath). The banner and the leaf have preload="none": one shared
 //   observer, a screen ahead (rootMargin 100%), switches them to preload="auto" so they are buffered before the visitor arrives.
 // - A second observer plays a video while it is on screen and pauses it when it leaves; play() is called only once the video
